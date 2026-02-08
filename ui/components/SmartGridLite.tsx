@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/select";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { cn } from "@/lib/utils";
+import { cn, getValue, setValue } from "@/lib/utils";
 import { format } from "date-fns";
 import { toast } from "sonner";
 import { FieldInfo, MongooseDoc } from "@/types";
@@ -54,6 +54,7 @@ export function SmartGridLite({ docs, fields, onUpdateCell,
 
     const parentRef = useRef<HTMLDivElement>(null);
 
+    // eslint-disable-next-line react-hooks/incompatible-library
     const rowVirtualizer = useVirtualizer({
         count: docs.length,
         getScrollElement: () => parentRef.current,
@@ -160,8 +161,8 @@ export function SmartGridLite({ docs, fields, onUpdateCell,
                                         <td key={`new-${col}`} className="px-4 py-1.5 border-r border-zinc-800/30 bg-zinc-900/50">
                                             <SmartInput
                                                 type={getFieldType(col)}
-                                                value={newDoc[col]}
-                                                onChange={(val: unknown) => setNewDoc({ ...newDoc, [col]: val })}
+                                                value={getValue(newDoc, col)}
+                                                onChange={(val: unknown) => setNewDoc(prev => setValue(prev, col, val))}
                                                 placeholder="Enter value..."
                                                 autoFocus={false}
                                                 onEnter={handleCreate}
@@ -214,7 +215,7 @@ export function SmartGridLite({ docs, fields, onUpdateCell,
                                                 key={`${doc._id}-${col}`}
                                                 onDoubleClick={() => {
                                                     if (col === '_id' || col === 'createdAt' || col === 'updatedAt') return;
-                                                    setEditingCell({ id: doc._id, field: col, value: doc[col] });
+                                                    setEditingCell({ id: doc._id, field: col, value: getValue(doc, col) });
                                                 }}
                                                 className="px-4 py-2.5 max-w-[300px] truncate border-r border-zinc-800/30 last:border-r-0 font-mono text-xs cursor-text relative"
                                             >
@@ -238,7 +239,7 @@ export function SmartGridLite({ docs, fields, onUpdateCell,
                                                     </div>
                                                 ) : (
                                                     <CellRenderer
-                                                        value={doc[col]}
+                                                        value={getValue(doc, col)}
                                                         field={col}
                                                         type={getFieldType(col)}
                                                         fieldInfo={fields.find(f => f.path === col)}

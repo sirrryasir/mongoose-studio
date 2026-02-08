@@ -2,7 +2,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import useSWR from 'swr';
 import { X, Save, AlertCircle, Loader2 } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { cn, getValue, setValue } from '@/lib/utils';
 import { MongooseDoc, FieldInfo } from '@/types';
 
 interface DocumentFormProps {
@@ -71,7 +71,7 @@ export function DocumentForm({ modelName, initialData, onSave, onCancel, schema,
     }, [handleSubmit]);
 
     const handleChange = (path: string, value: unknown) => {
-        setFormData((prev) => ({ ...prev, [path]: value }));
+        setFormData((prev) => setValue(prev, path, value));
     };
 
     if (schemaLoading && fields.length === 0) {
@@ -105,7 +105,7 @@ export function DocumentForm({ modelName, initialData, onSave, onCancel, schema,
                                 return (
                                     <div key={field.path} className="space-y-1 opacity-50">
                                         <label className="text-xs font-mono text-zinc-500 uppercase">{field.path}</label>
-                                        <input type="text" value={String(formData[field.path] || '')} disabled className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-zinc-500 text-sm font-mono" />
+                                        <input type="text" value={String(getValue(formData, field.path) || '')} disabled className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-2 text-zinc-500 text-sm font-mono" />
                                     </div>
                                 )
                             }
@@ -120,7 +120,7 @@ export function DocumentForm({ modelName, initialData, onSave, onCancel, schema,
 
                                     <FieldInput
                                         field={field}
-                                        value={formData[field.path]}
+                                        value={getValue(formData, field.path)}
                                         onChange={(val) => handleChange(field.path, val)}
                                     />
                                 </div>

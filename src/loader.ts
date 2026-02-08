@@ -1,5 +1,6 @@
 
 import path from "path";
+import { pathToFileURL } from "url";
 import fs from "fs";
 import { glob } from "glob";
 import { CONFIG } from "../config";
@@ -33,7 +34,8 @@ export async function loadLocalModels(modelsPath: string): Promise<{ loaded: str
         if (CONFIG.VERBOSE) console.log(`   \x1b[33m[DEBUG]\x1b[0m Attempting to load: ${file}`);
 
         try {
-            await import(fullPath);
+            const fileUrl = pathToFileURL(fullPath).href;
+            await import(fileUrl);
             results.loaded.push(file);
         } catch (err: any) {
             if (CONFIG.VERBOSE) {

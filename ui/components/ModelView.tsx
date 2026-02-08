@@ -192,6 +192,7 @@ export function ModelView({ modelName, previewId }: ModelViewProps) {
                             onClick={() => setIsCreating(true)}
                             className="bg-zinc-800 hover:bg-zinc-700 text-white"
                         >
+                            Create First Document
                         </Button>
                     </div>
                 ) : (

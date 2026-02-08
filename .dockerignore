@@ -35,3 +35,9 @@ yarn-error.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Documentation site
+web/
+web/node_modules
+web/.next
+web/out

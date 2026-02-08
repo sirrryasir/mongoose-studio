@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import useSWR from 'swr';
 import { useTabStore } from '@/store/useTabStore';
 import { ModelResponse, MongooseDoc, SortState, FieldInfo } from '@/types';
+import { getValue } from '@/lib/utils';
 
 const fetcher = (url: string) => fetch(url).then(res => res.json());
 
@@ -96,7 +97,7 @@ export function useModelData(modelName: string) {
 
                 // Check samples for this key
                 for (const doc of docs) {
-                    const val = doc[key];
+                    const val = getValue(doc, key);
                     if (val === undefined || val === null) continue;
 
                     if (typeof val === 'boolean') {

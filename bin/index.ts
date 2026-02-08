@@ -8,7 +8,11 @@ import { startServer } from "../src/server";
 import { CONFIG } from "../config";
 import { serve } from "@hono/node-server";
 import open from "open";
+import { config } from "dotenv";
 import { createRequire } from "module";
+
+// Load .env from the user's project root
+config({ path: path.join(process.cwd(), ".env") });
 
 const require = createRequire(import.meta.url);
 const pkg = require("../package.json");
@@ -78,7 +82,8 @@ async function main(options: CLIOptions) {
     if (existsSync(userMongoosePath)) {
         try {
             // Dynamic import of user's mongoose
-            const userMongoose = await import(userMongoosePath);
+            const resolvedPath = require.resolve(userMongoosePath);
+            const userMongoose = await import(resolvedPath);
             setMongoose(userMongoose.default || userMongoose);
             console.log("   \x1b[32m✔\x1b[0m Mongoose detected (User Project).");
         } catch (e) {

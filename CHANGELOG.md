@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [1.2.0] - 2026-02-08
+## [1.1.1] - 2026-02-08
 
 ### Major Features
 - **Smart Type Inference**: Automatically detects `Boolean`, `Date`, and `ObjectID` fields from data samples when metadata is missing (fixes "disappearing columns" and uneditable fields).

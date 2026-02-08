@@ -1,7 +1,7 @@
 "use client";
 
 import useSWR from 'swr';
-import { Database, Box } from 'lucide-react';
+import { Box } from 'lucide-react';
 import { useTabStore } from '@/store/useTabStore';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
