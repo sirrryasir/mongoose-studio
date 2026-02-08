@@ -1,6 +1,9 @@
 # dependencies (bun install)
 node_modules
 
+# demo
+demo
+
 # scripts
 scripts
 *.sh
